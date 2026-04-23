@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geelong Premium Network</title>
+
+<style>
+body {
+  margin:0;
+  font-family:-apple-system, Arial;
+  background:#0b1220;
+  color:#fff;
+  overflow:hidden;
+}
+
+/* ================= SPLASH ================= */
+#splash{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background: radial-gradient(circle at top, #1e293b, #0b1220);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  z-index:9999;
+  padding:20px;
+}
+
+.title{
+  font-size:20px;
+  font-weight:700;
+  animation: fadeIn 1s ease;
+}
+
+.subtitle{
+  font-size:14px;
+  opacity:0.8;
+  margin-top:8px;
+}
+
+/* Lexus animation */
+.car{
+  position:absolute;
+  bottom:120px;
+  left:-200px;
+  font-size:42px;
+  animation: drive 3s linear forwards;
+}
+
+/* loading bar */
+.loader{
+  width:80%;
+  height:6px;
+  background:#1f2937;
+  border-radius:20px;
+  margin-top:40px;
+  overflow:hidden;
+}
+
+.bar{
+  width:0%;
+  height:100%;
+  background:#22c55e;
+  animation: load 3s linear forwards;
+}
+
+/* ================= LOGIN ================= */
+#login{
+  display:none;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:20px;
+  text-align:center;
+  animation: fadeIn 0.8s ease;
+}
+
+input{
+  width:90%;
+  padding:15px;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  margin-top:10px;
+}
+
+button{
+  width:90%;
+  padding:14px;
+  margin-top:10px;
+  border:none;
+  border-radius:12px;
+  background:#2563eb;
+  color:#fff;
+  font-weight:bold;
+}
+
+/* ================= APP ================= */
+#app{
+  display:none;
+  max-width:430px;
+  margin:auto;
+  padding:10px;
+}
+
+/* logout button */
+.logoutBtn{
+  position:fixed;
+  top:12px;
+  right:12px;
+  background:#ef4444;
+  color:#fff;
+  border:none;
+  padding:6px 12px;
+  font-size:11px;
+  border-radius:999px;
+  font-weight:600;
+  z-index:999;
+  box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* animations */
+@keyframes drive{
+  0%{left:-200px; transform:scale(0.8);}
+  50%{transform:scale(1.1);}
+  100%{left:110%; transform:scale(1);}
+}
+
+@keyframes load{
+  0%{width:0%;}
+  100%{width:100%;}
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= SPLASH ================= -->
+<div id="splash">
+  <div class="title">🚖 GEELONG PREMIUM NETWORK</div>
+  <div class="subtitle">Powered by - Danial Hassan</div>
+
+  <div class="car">🚖 Lexus Taxi</div>
+
+  <div class="loader">
+    <div class="bar"></div>
+  </div>
+</div>
+
+<!-- ================= LOGIN ================= -->
+<div id="login">
+  <h2>🚖 Operator Login</h2>
+
+  <input id="opid" placeholder="Enter Operator ID">
+
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app">
+
+<button class="logoutBtn" onclick="logout()">Logout</button>
+
+<h2 style="text-align:center;">🚖 Dispatch System</h2>
+
+<input id="name" placeholder="Passenger Name">
+<input id="phone" placeholder="Phone Number">
+<input id="pickup" placeholder="Pickup Location">
+<input id="drop" placeholder="Drop Location">
+
+</div>
+
+<script>
+
+/* ================= LOGIN IDS ================= */
+const allowedIDs=["8380","7672","4689","5690","9786","1232"];
+
+/* ================= START ================= */
+window.onload=function(){
+
+  if(localStorage.getItem("loggedIn")==="true"){
+    showApp();
+    return;
+  }
+
+  setTimeout(()=>{
+    document.getElementById("splash").style.display="none";
+    document.getElementById("login").style.display="flex";
+  },3000);
+}
+
+/* ================= LOGIN ================= */
+function login(){
+  let id=document.getElementById("opid").value.trim();
+
+  if(allowedIDs.includes(id)){
+    localStorage.setItem("loggedIn","true");
+    localStorage.setItem("operatorID",id);
+    showApp();
+  } else {
+    alert("Invalid Operator ID");
+  }
+}
+
+/* ================= SHOW APP ================= */
+function showApp(){
+  document.getElementById("splash").style.display="none";
+  document.getElementById("login").style.display="none";
+  document.getElementById("app").style.display="block";
+}
+
+/* ================= LOGOUT ================= */
+function logout(){
+  localStorage.removeItem("loggedIn");
+  localStorage.removeItem("operatorID");
+  location.reload();
+}
+
+</script>
+
+</body>
+</html>
